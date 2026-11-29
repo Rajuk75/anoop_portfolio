@@ -4,14 +4,13 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
     scroll-padding-top: 6rem;
-    color-scheme: dark;
   }
 
   body {
-    background-color: #08080a;
-    color: #ffffff;
+    background-color: #f4f8ff;
+    color: #0b1324;
     font-family: var(--font-body), sans-serif;
     font-size: 1.0625rem;
     line-height: 1.65;
@@ -28,6 +27,14 @@
     outline: 2px solid #ff5500;
     outline-offset: 3px;
   }
+}
+
+body::-webkit-scrollbar {
+  display: none;
+}
+body {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
 @keyframes marquee {
@@ -47,6 +54,42 @@
 
 .animate-marquee:hover {
   animation-play-state: paused;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.float-slow {
+  animation: floatSlow 4.5s ease-in-out infinite;
+}
+
+.float-slow-delay {
+  animation: floatSlow 5.2s ease-in-out 1.2s infinite;
+}
+
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 0;
+  height: 1.5px;
+  background: currentColor;
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link:hover::after {
+  width: 100%;
 }
 
 @media (prefers-reduced-motion: reduce) {

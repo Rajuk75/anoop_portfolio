@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { motion } from 'framer-motion';
 import { profileContent, performanceContent } from '@/constants/content';
 
 export default function Profile() {
@@ -22,55 +23,83 @@ export default function Profile() {
   return (
     <section
       id="profile"
-      className="w-full min-h-screen bg-[#08080a] text-white py-10 sm:py-20 md:py-28 lg:py-32 scroll-mt-20 flex flex-col justify-start md:justify-center"
+      className="w-full bg-[#dbeafe] bg-gradient-to-b from-[#dbeafe] via-[#eff6ff] to-[#ffffff] text-[#0b1324] py-16 sm:py-24 md:py-28 scroll-mt-20"
     >
       <div className="w-[min(100%-2.5rem,1320px)] mx-auto">
-        {/* Top Eyebrow */}
-        <div className="text-xs font-semibold tracking-wider text-zinc-400 uppercase mb-8">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          className="text-xs font-bold tracking-wider text-blue-600 uppercase mb-6 sm:mb-8"
+        >
           Profile &amp; Strategy
-        </div>
+        </motion.div>
 
-        {/* 2-Column Minimal Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-12 lg:gap-16 items-start">
-          {/* Left Column: Narrative, Metrics & Skills */}
-          <div className="flex flex-col space-y-8">
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold font-display text-white leading-tight">
-              I&apos;m a Digital Marketing Professional crafting meaningful{' '}
-              <span className="font-serif italic font-normal text-white">
-                growth experiences.
-              </span>
+        <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-10 lg:gap-16 items-start">
+          {/* Left Column */}
+          <div className="flex flex-col space-y-7 sm:space-y-8">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold font-display text-[#0b1324] leading-tight overflow-hidden">
+              <motion.span
+                initial={{ y: '70%', opacity: 0 }}
+                whileInView={{ y: '0%', opacity: 1 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+                className="inline-block origin-left"
+              >
+                I&apos;m a Digital Marketing &amp; App Performance Manager crafting{' '}
+                <span className="font-serif italic font-normal text-blue-600">
+                  scalable growth.
+                </span>
+              </motion.span>
             </h2>
 
-            <div className="space-y-4 text-zinc-300 text-sm sm:text-base leading-relaxed max-w-[62ch]">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.8, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+              className="space-y-4 text-slate-600 text-sm sm:text-base leading-relaxed max-w-[62ch]"
+            >
               {about.map((p, idx) => (
                 <p key={idx}>{p.en}</p>
               ))}
-            </div>
+            </motion.div>
 
             {/* 4 Metric Stats */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 py-6 border-y border-white/10">
-              {metrics.map((m) => (
-                <div key={m.label.en}>
-                  <p className="font-display font-bold text-3xl sm:text-4xl text-white tracking-tight leading-none mb-2">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-5 sm:gap-6 py-6 border-y border-slate-200">
+              {metrics.map((m, idx) => (
+                <motion.div
+                  key={m.label.en}
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{
+                    duration: 0.65,
+                    delay: idx * 0.07,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                >
+                  <p className="font-display font-bold text-3xl sm:text-4xl text-[#0b1324] tracking-tight leading-none mb-2">
                     {m.value}
                   </p>
-                  <p className="text-xs text-zinc-400 leading-snug">
+                  <p className="text-xs text-slate-500 leading-snug">
                     {m.label.en}
                   </p>
-                </div>
+                </motion.div>
               ))}
             </div>
 
             {/* Skills */}
             <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-3">
+              <p className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">
                 Core Competencies &amp; Skills
               </p>
               <ul className="flex flex-wrap gap-2">
                 {skills.map((s) => (
                   <li
                     key={s.en}
-                    className="bg-white/[0.04] border border-white/10 rounded-full px-3.5 py-1.5 text-xs text-zinc-300"
+                    className="bg-white border border-slate-200 hover:border-blue-400 rounded-full px-3.5 py-1.5 text-xs font-medium text-slate-700 shadow-sm transition-colors"
                   >
                     {s.en}
                   </li>
@@ -79,19 +108,25 @@ export default function Profile() {
             </div>
           </div>
 
-          {/* Right Column: Clean Minimal Contact Form */}
-          <div className="bg-[#0f0f13] border border-white/10 rounded-2xl p-6 sm:p-8">
-            <h3 className="text-xl sm:text-2xl font-bold font-display text-white mb-2">
+          {/* Right Column: Clean White Inquiry Card */}
+          <motion.div
+            initial={{ opacity: 0, y: 28 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.85, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+            className="bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-8 shadow-[0_20px_50px_-15px_rgba(15,23,42,0.08)]"
+          >
+            <h3 className="text-xl sm:text-2xl font-bold font-display text-[#0b1324] mb-2">
               Let&apos;s discuss your campaign.
             </h3>
-            <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed mb-6">
-              Share your business goal and I&apos;ll get back to you with a roadmap.
+            <p className="text-xs sm:text-sm text-slate-500 leading-relaxed mb-6">
+              Share your business or app growth goal and I&apos;ll get back to you with a roadmap.
             </p>
 
             {submitted ? (
-              <div className="bg-white/[0.03] border border-white/10 rounded-xl p-6 text-center space-y-2">
-                <p className="text-sm font-semibold text-white">Message Received</p>
-                <p className="text-xs text-zinc-400">
+              <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-6 text-center space-y-2">
+                <p className="text-sm font-semibold text-emerald-900">Message Received</p>
+                <p className="text-xs text-emerald-700">
                   Thank you, {name}. I&apos;ll reach out shortly.
                 </p>
                 <button
@@ -102,7 +137,7 @@ export default function Profile() {
                     setContact('');
                     setMessage('');
                   }}
-                  className="mt-3 text-xs text-zinc-400 hover:text-white underline"
+                  className="mt-3 text-xs text-emerald-700 hover:text-emerald-900 underline"
                 >
                   Send another message
                 </button>
@@ -110,7 +145,7 @@ export default function Profile() {
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
-                  <label className="block text-xs font-medium text-zinc-400 mb-1.5">
+                  <label className="block text-xs font-semibold text-slate-600 mb-1.5">
                     Your Name
                   </label>
                   <input
@@ -119,12 +154,12 @@ export default function Profile() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Full name"
-                    className="w-full bg-[#141419] border border-white/10 rounded-lg px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-zinc-500"
+                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-[#0b1324] placeholder:text-slate-400 focus:outline-none focus:border-blue-500 transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-zinc-400 mb-1.5">
+                  <label className="block text-xs font-semibold text-slate-600 mb-1.5">
                     Email or WhatsApp Number
                   </label>
                   <input
@@ -133,12 +168,12 @@ export default function Profile() {
                     value={contact}
                     onChange={(e) => setContact(e.target.value)}
                     placeholder="email@company.com or phone"
-                    className="w-full bg-[#141419] border border-white/10 rounded-lg px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-zinc-500"
+                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-[#0b1324] placeholder:text-slate-400 focus:outline-none focus:border-blue-500 transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-zinc-400 mb-1.5">
+                  <label className="block text-xs font-semibold text-slate-600 mb-1.5">
                     Project or Business Goal
                   </label>
                   <textarea
@@ -146,19 +181,19 @@ export default function Profile() {
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Briefly tell me what you are looking to achieve..."
-                    className="w-full bg-[#141419] border border-white/10 rounded-lg p-3.5 text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-zinc-500 resize-none"
+                    className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-sm text-[#0b1324] placeholder:text-slate-400 focus:outline-none focus:border-blue-500 transition-colors resize-none"
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full bg-white hover:bg-zinc-200 text-black font-semibold py-3 px-5 rounded-lg text-xs uppercase tracking-wider transition-colors"
+                  className="w-full bg-[#0b1324] hover:bg-[#ff4d15] text-white font-semibold py-3 px-5 rounded-xl text-xs uppercase tracking-wider transition-colors shadow-sm"
                 >
                   Send Inquiry
                 </button>
               </form>
             )}
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

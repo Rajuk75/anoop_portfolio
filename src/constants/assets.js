@@ -3,26 +3,26 @@
 
 export const images = {
   portrait: {
-    src: '/assets/images/hero-bw-portrait-removebg-preview.png',
+    src: './assets/images/anoop-halfbody-cutout.png?v=2',
     alt: 'Anoop Srivastav',
-    width: 750,
-    height: 1000,
+    width: 848,
+    height: 884,
   },
   work: {
     retail: {
-      src: '/assets/images/beach.jpg',
+      src: './assets/images/beach.jpg',
       alt: 'Tropical beach sunset project',
       width: 1200,
       height: 675,
     },
     education: {
-      src: '/assets/images/airplane-window.jpg',
+      src: './assets/images/airplane-window.jpg',
       alt: 'Airplane window sunset view project',
       width: 1200,
       height: 675,
     },
     ecommerce: {
-      src: '/assets/images/city-sunset.jpg',
+      src: './assets/images/city-sunset.jpg',
       alt: 'Modern architectural skyline project',
       width: 1200,
       height: 675,

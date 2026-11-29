@@ -17,7 +17,6 @@ export const nav = [
   { id: 'work', label: { en: 'Work', hi: 'कार्य' } },
   { id: 'performance', label: { en: 'Performance', hi: 'प्रदर्शन' } },
   { id: 'market', label: { en: 'Market', hi: 'बाज़ार' } },
-  { id: 'digital-market', label: { en: 'Digital Market', hi: 'डिजिटल मार्केट' } },
 ];
 
 export const heroContent = {
@@ -38,8 +37,8 @@ export const profileContent = {
   intro: { en: 'Who I am and how I work.', hi: 'मैं कौन हूँ और कैसे काम करता हूँ।' },
   about: [
     {
-      en: 'I am a digital marketing professional who treats every rupee of ad spend as a decision that must be explained. I start from the business goal, choose the few channels that can reach it, and report on what actually moved.',
-      hi: 'मैं एक डिजिटल मार्केटिंग प्रोफेशनल हूँ, जो विज्ञापन पर खर्च होने वाले हर रुपये को ऐसा फ़ैसला मानता हूँ जिसका जवाब देना ज़रूरी है। मैं बिज़नेस के लक्ष्य से शुरू करता हूँ, वही चैनल चुनता हूँ जो उस तक पहुँचा सकें, और बताता हूँ कि असल में क्या बदला।',
+      en: 'Every rupee of ad spend is a decision that should be measurable. I start from the core business or app growth goal, focus on the highest-leverage channels, and optimize around what actually drives installs, leads, and revenue.',
+      hi: 'विज्ञापन पर खर्च होने वाला हर रुपया मापने योग्य होना चाहिए। मैं बिज़नेस या ऐप ग्रोथ के लक्ष्य से शुरू करता हूँ, सबसे प्रभावी चैनल चुनता हूँ और असल नतीजों पर ध्यान देता हूँ।',
     },
     {
       en: 'I work in Hindi and English, so every campaign speaks to customers in the language they actually use.',
@@ -61,7 +60,6 @@ export const profileContent = {
   skills: [
     { en: 'Campaign strategy', hi: 'कैंपेन रणनीति' },
     { en: 'Performance ads', hi: 'परफ़ॉर्मेंस विज्ञापन' },
-    { en: 'Search engine optimisation', hi: 'सर्च इंजन ऑप्टिमाइज़ेशन' },
     { en: 'Social media', hi: 'सोशल मीडिया' },
     { en: 'Content planning', hi: 'कंटेंट प्लानिंग' },
     { en: 'Analytics and reporting', hi: 'एनालिटिक्स और रिपोर्टिंग' },

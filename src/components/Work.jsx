@@ -1,164 +1,59 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
-import gsap, { Expo } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { motion } from 'framer-motion';
 import { workContent } from '@/constants/content';
-import { images } from '@/constants/assets';
+import WorkGallery from './WorkGallery';
 
-gsap.registerPlugin(ScrollTrigger);
-
-const floatingGalleryItems = [
+const careerSteps = [
   {
-    src: './assets/images/beach.jpg',
-    label: 'Retail Chain • 3.4x Orders',
-    pos: 'right-[74%] top-[6%] w-[44%] sm:w-[48%]',
+    step: '01',
+    period: 'Feb 2024 – July 2025',
+    location: 'Lucknow, India',
+    company: 'XeLoop Media Pvt. Ltd.',
+    role: 'Ad Operations & Mobile Performance Executive',
+    metric: 'Media Buying & ROI',
+    points: [
+      'Executed and managed media buying campaigns to meet performance goals.',
+      'Handled client communications for both Advertisers and Publishers, ensuring smooth collaboration.',
+      'Optimized daily, monthly, and yearly revenue performance, maintaining profitability across campaigns.',
+      'Conducted market research and implemented quality assurance to improve campaign effectiveness.',
+    ],
+    image: './assets/images/xeloop-logo.png',
+    isLogo: true,
+    bg: 'bg-[#E7D8FF] border-[#9F7AEA]',
+    divider: 'border-[#9F7AEA]/60',
+    pill: 'bg-white/85 text-[#5B21B6]',
   },
   {
-    src: './assets/images/airplane-window.jpg',
-    label: 'Education • 2,400 Leads',
-    pos: '-right-[54%] top-[2%] w-[42%] sm:w-[46%]',
-  },
-  {
-    src: './assets/images/city-sunset.jpg',
-    label: 'D2C Brand • 4.2x ROAS',
-    pos: 'right-[78%] top-[62%] w-[46%] sm:w-[52%]',
-  },
-  {
-    src: './assets/images/beach.jpg',
-    label: 'App UA & Retention',
-    pos: '-right-[58%] top-[58%] w-[44%] sm:w-[50%]',
-  },
-  {
-    src: './assets/images/airplane-window.jpg',
-    label: 'Performance Ads • 60% Lower CPL',
-    pos: 'right-[20%] -top-[36%] w-[36%] sm:w-[40%]',
-  },
-  {
-    src: './assets/images/city-sunset.jpg',
-    label: 'Scale & Growth Strategy',
-    pos: '-right-[20%] top-[88%] w-[38%] sm:w-[42%]',
-  },
-  {
-    src: './assets/images/city-sunset.jpg',
-    label: 'Omni-Channel Reach',
-    pos: 'right-[120%] top-[32%] w-[38%] sm:w-[44%]',
-  },
-  {
-    src: './assets/images/beach.jpg',
-    label: 'Creative Testing Sprints',
-    pos: '-right-[112%] top-[28%] w-[38%] sm:w-[44%]',
-  },
-  {
-    src: './assets/images/airplane-window.jpg',
-    label: 'Conversion Funnels',
-    pos: 'right-[110%] top-[-18%] w-[34%] sm:w-[38%]',
-  },
-  {
-    src: './assets/images/beach.jpg',
-    label: 'Full-Funnel Analytics',
-    pos: '-right-[108%] top-[80%] w-[36%] sm:w-[40%]',
+    step: '02',
+    period: '1 Sep 2025 – Present',
+    location: 'Noida, Uttar Pradesh, India',
+    company: 'GreenRootz Media',
+    role: 'Performance & Affiliate Marketing',
+    metric: 'PPC, Affiliate & Growth',
+    points: [
+      'Managed PPC and performance marketing campaigns across Google Ads and Meta Ads.',
+      'Executed affiliate marketing, social media, content, and email marketing initiatives.',
+      'Collaborated on full-funnel digital growth strategies for diverse client verticals.',
+    ],
+    image: './assets/images/greenrootz-logo.png',
+    isLogo: true,
+    bg: 'bg-[#FFE6D1] border-[#F97316]',
+    divider: 'border-[#F97316]/50',
+    pill: 'bg-white/85 text-[#9A3412]',
   },
 ];
 
 export default function Work() {
-  const { title, intro, items } = workContent;
-  const galleryRef = useRef(null);
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: '.anoop-gallery-stage',
-          start: 'top 50%',
-          end: 'top -120%',
-          scrub: 0.35,
-        },
-        defaults: {
-          ease: Expo.easeOut,
-        },
-      });
-
-      tl.fromTo(
-        '.anoop-gallery-center',
-        { scale: 0.9 },
-        { scale: 1.08 },
-        'spread'
-      )
-        .fromTo(
-          '.anoop-gallery-item:nth-child(1)',
-          { x: '15%', y: '15%', scale: 0.85 },
-          { x: '-125%', y: '-70%', scale: 1 },
-          'spread'
-        )
-        .fromTo(
-          '.anoop-gallery-item:nth-child(2)',
-          { x: '-15%', y: '15%', scale: 0.85 },
-          { x: '125%', y: '-65%', scale: 1 },
-          'spread'
-        )
-        .fromTo(
-          '.anoop-gallery-item:nth-child(3)',
-          { x: '15%', y: '-15%', scale: 0.85 },
-          { x: '-130%', y: '55%', scale: 1 },
-          'spread'
-        )
-        .fromTo(
-          '.anoop-gallery-item:nth-child(4)',
-          { x: '-15%', y: '-15%', scale: 0.85 },
-          { x: '130%', y: '60%', scale: 1 },
-          'spread'
-        )
-        .fromTo(
-          '.anoop-gallery-item:nth-child(5)',
-          { y: '20%', scale: 0.85 },
-          { x: '-35%', y: '-95%', scale: 1 },
-          'spread'
-        )
-        .fromTo(
-          '.anoop-gallery-item:nth-child(6)',
-          { y: '-20%', scale: 0.85 },
-          { x: '35%', y: '85%', scale: 1 },
-          'spread'
-        )
-        .fromTo(
-          '.anoop-gallery-item:nth-child(7)',
-          { x: '25%', scale: 0.8 },
-          { x: '-145%', y: '-5%', scale: 1 },
-          'spread'
-        )
-        .fromTo(
-          '.anoop-gallery-item:nth-child(8)',
-          { x: '-25%', scale: 0.8 },
-          { x: '145%', y: '-5%', scale: 1 },
-          'spread'
-        )
-        .fromTo(
-          '.anoop-gallery-item:nth-child(9)',
-          { x: '20%', y: '20%', scale: 0.8 },
-          { x: '-135%', y: '-85%', scale: 1 },
-          'spread'
-        )
-        .fromTo(
-          '.anoop-gallery-item:nth-child(10)',
-          { x: '-20%', y: '-20%', scale: 0.8 },
-          { x: '135%', y: '80%', scale: 1 },
-          'spread'
-        );
-    }, galleryRef);
-
-    return () => ctx.revert();
-  }, []);
+  const { title, intro } = workContent;
 
   return (
     <section
-      ref={galleryRef}
       id="work"
-      className="relative scroll-mt-20 bg-white text-[#0b1324] py-20 sm:py-28 overflow-hidden"
+      className="relative scroll-mt-20 bg-white text-[#0b1324] py-20 sm:py-28 overflow-x-clip"
     >
       {/* Top Section Header */}
-      <div className="w-[min(100%-2.5rem,1320px)] mx-auto mb-12 sm:mb-16 flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-slate-200">
+      <div className="w-[min(100%-2.5rem,1320px)] mx-auto mb-12 sm:mb-16 pb-8 border-b border-slate-200">
         <div>
           <span className="text-xs font-bold uppercase tracking-widest text-blue-600 block mb-2">
             Campaign Gallery
@@ -173,66 +68,88 @@ export default function Work() {
             {title.en}
           </motion.h2>
         </div>
-        <p className="text-slate-600 text-sm sm:text-base max-w-[44ch] leading-relaxed">
-          {intro.en}
-        </p>
       </div>
 
-      {/* Square Floating Parallax Gallery */}
-      <div className="anoop-gallery-stage w-full h-[85vh] sm:h-[130vh] flex items-center justify-center overflow-hidden">
-        <div className="relative w-[46vw] sm:w-[24vw] max-w-[380px] aspect-square">
-          {floatingGalleryItems.map((item, index) => (
-            <div
-              key={index}
-              className={`anoop-gallery-item absolute aspect-square ${item.pos} rounded-2xl overflow-hidden shadow-xl border border-slate-200/80 bg-slate-100`}
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                className="h-full w-full object-cover"
-                src={item.src}
-                alt={item.label}
-              />
-            </div>
-          ))}
+      {/* Sticky Stacking Experience Cards (Right Below Work Line) */}
+      <div className="w-[min(100%-2.5rem,1150px)] mx-auto mb-16 sm:mb-24">
+        <div className="flex items-center justify-between mb-8">
+          <span className="text-xs font-bold uppercase tracking-widest text-slate-500">
+            Experience &amp; Career Journey
+          </span>
+        </div>
 
-          {/* Center Square Showcase Image */}
-          <div className="anoop-gallery-center relative z-10 h-full w-full aspect-square rounded-2xl overflow-hidden shadow-2xl border border-slate-200">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              className="h-full w-full object-cover"
-              src={images.work.ecommerce.src}
-              alt={images.work.ecommerce.alt}
-            />
-          </div>
+        <div className="flex flex-col gap-8 sm:gap-10 pb-8">
+          {careerSteps.map((item, idx) => {
+            const isEven = idx % 2 === 1;
+            return (
+              <div
+                key={item.step}
+                style={{
+                  top: `calc(5.75rem + ${idx * 24}px)`,
+                  zIndex: idx + 1,
+                }}
+                className={`sticky group rounded-3xl border-2 border-dashed ${item.bg} p-5 sm:p-7 lg:p-8 shadow-[0_14px_40px_rgba(27,29,54,0.08)]`}
+              >
+                <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_1.2fr] items-stretch gap-5 sm:gap-7 lg:gap-9">
+                  {/* Photo / Logo (flat, blended into pastel card with no elevation) */}
+                  <div
+                    className={`relative aspect-[16/10] w-full overflow-hidden rounded-2xl ${
+                      item.isLogo ? 'p-6 sm:p-8' : ''
+                    } ${isEven ? 'md:order-3' : 'md:order-1'}`}
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={item.image}
+                      alt={item.company}
+                      className={`h-full w-full transition-transform duration-700 group-hover:scale-105 ${
+                        item.isLogo
+                          ? 'object-contain mix-blend-multiply'
+                          : 'object-cover'
+                      }`}
+                    />
+                  </div>
+
+                  {/* Center: Vertical Dashed Divider */}
+                  <div
+                    aria-hidden="true"
+                    className={`hidden md:block md:order-2 border-l-2 border-dashed ${item.divider}`}
+                  />
+
+                  {/* Text: Company + Period + Metric + Role + Summary */}
+                  <div
+                    className={`flex flex-col justify-center py-2 ${
+                      isEven ? 'md:order-1' : 'md:order-3'
+                    }`}
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                      <span className="text-xs sm:text-sm font-bold text-slate-700">
+                        {item.period} &bull; {item.location}
+                      </span>
+                      <span className={`shrink-0 rounded-full px-3 py-1 text-xs font-extrabold ${item.pill}`}>
+                        {item.metric}
+                      </span>
+                    </div>
+                    <h3 className="font-display text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+                      {item.company}
+                    </h3>
+                    <p className="text-xs sm:text-sm font-bold text-slate-700 mt-1">
+                      {item.role}
+                    </p>
+                    <ul className="mt-3 space-y-1.5 text-xs sm:text-sm font-medium leading-relaxed text-slate-700 max-w-xl list-disc pl-4">
+                      {item.points.map((pt, i) => (
+                        <li key={i}>{pt}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
 
-      {/* Clean Case Study Highlights Strip Below Gallery */}
-      <div className="w-[min(100%-2.5rem,1320px)] mx-auto mt-12 sm:mt-16 grid grid-cols-1 md:grid-cols-3 gap-6">
-        {items.map((item, idx) => (
-          <motion.div
-            key={item.title.en}
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.7, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className="bg-[#f8fafc] border border-slate-200/80 rounded-2xl p-6 hover:border-blue-400 transition-colors"
-          >
-            <span className="text-[11px] font-bold uppercase tracking-wider text-blue-600">
-              {item.client.en}
-            </span>
-            <h3 className="text-lg font-bold font-display text-[#0b1324] mt-1.5 mb-2">
-              {item.title.en}
-            </h3>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
-              {item.summary.en}
-            </p>
-            <span className="inline-block text-xs font-bold text-[#ff5500] bg-orange-50 border border-orange-200 px-3 py-1 rounded-full">
-              {item.result.en}
-            </span>
-          </motion.div>
-        ))}
-      </div>
+      {/* Reusable 3x3 Expanding Projects, Brands & Skills Gallery */}
+      <WorkGallery />
     </section>
   );
 }

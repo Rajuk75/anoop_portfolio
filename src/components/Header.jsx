@@ -18,7 +18,7 @@ export default function Header() {
   }, []);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 px-3 sm:px-6 pt-3 sm:pt-4 pointer-events-none">
+    <header className="fixed top-0 left-0 right-0 z-[999] px-3 sm:px-6 pt-3 sm:pt-4 pointer-events-none">
       <div
         className={`pointer-events-auto mx-auto transition-all duration-500 flex items-center justify-between gap-3 text-[#0b1324] ${
           scrolled
@@ -26,8 +26,8 @@ export default function Header() {
             : 'w-[min(100%-0.5rem,1320px)] px-2 sm:px-4 py-2.5 rounded-full bg-transparent'
         }`}
       >
-        {/* Left: Mobile Hamburger */}
-        <div className="flex items-center">
+        {/* Left: Mobile Hamburger + Desktop Nav */}
+        <div className="flex items-center gap-6">
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -50,23 +50,22 @@ export default function Header() {
               }`}
             />
           </button>
-        </div>
 
-        {/* Desktop Center Clean Text Nav */}
-        <nav
-          aria-label="Primary"
-          className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600"
-        >
-          {nav.map((item) => (
-            <a
-              key={item.id}
-              href={`#${item.id}`}
-              className="nav-link hover:text-[#0b1324] transition-colors"
-            >
-              <Bilingual text={item.label} />
-            </a>
-          ))}
-        </nav>
+          <nav
+            aria-label="Primary"
+            className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600"
+          >
+            {nav.map((item) => (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                className="nav-link hover:text-[#0b1324] transition-colors"
+              >
+                <Bilingual text={item.label} />
+              </a>
+            ))}
+          </nav>
+        </div>
 
         {/* Right CTA */}
         <div className="flex items-center">

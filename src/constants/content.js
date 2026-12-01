@@ -4,7 +4,7 @@
 export const site = {
   name: 'ANOOP SRIVASTAV',
   role: { en: 'Digital Marketing Professional', hi: 'डिजिटल मार्केटिंग प्रोफेशनल' },
-  email: 'hello@anoopsrivastav.com',
+  email: 'anoopgjnv@gmail.com',
   phone: '+91 00000 00000',
   location: { en: 'India', hi: 'भारत' },
   watermark: { en: 'Your Digital Professional', hi: 'आपका डिजिटल प्रोफेशनल' },
@@ -46,7 +46,7 @@ export const profileContent = {
     },
   ],
   facts: [
-    { label: { en: 'Experience', hi: 'अनुभव' }, value: { en: '8+ years', hi: '8+ वर्ष' } },
+    { label: { en: 'Experience', hi: 'अनुभव' }, value: { en: '3+ years', hi: '3+ वर्ष' } },
     {
       label: { en: 'Specialisation', hi: 'विशेषज्ञता' },
       value: { en: 'Performance marketing and SEO', hi: 'परफ़ॉर्मेंस मार्केटिंग और SEO' },
@@ -58,11 +58,12 @@ export const profileContent = {
     { label: { en: 'Based in', hi: 'स्थान' }, value: site.location },
   ],
   skills: [
-    { en: 'Campaign strategy', hi: 'कैंपेन रणनीति' },
-    { en: 'Performance ads', hi: 'परफ़ॉर्मेंस विज्ञापन' },
-    { en: 'Social media', hi: 'सोशल मीडिया' },
-    { en: 'Content planning', hi: 'कंटेंट प्लानिंग' },
-    { en: 'Analytics and reporting', hi: 'एनालिटिक्स और रिपोर्टिंग' },
+    { en: 'CPI & CPS Campaign Management', hi: 'CPI और CPS कैंपेन मैनेजमेंट' },
+    { en: 'SSP & DSP Platforms', hi: 'SSP और DSP प्लेटफ़ॉर्म' },
+    { en: 'Publisher Relationship Management', hi: 'पब्लिशर रिलेशनशिप मैनेजमेंट' },
+    { en: 'Campaign Analysis & Optimization', hi: 'कैंपेन एनालिसिस और ऑप्टिमाइज़ेशन' },
+    { en: 'Team Management & Training', hi: 'टीम मैनेजमेंट और ट्रेनिंग' },
+    { en: 'Trackier • AppsFlyer • Branch • Appsamurai', hi: 'Trackier • AppsFlyer • Branch • Appsamurai' },
   ],
 };
 
@@ -115,6 +116,101 @@ export const workContent = {
   ],
 };
 
+export const portfolioGalleryData = {
+  centerCard: {
+    tag: 'Headline Impact',
+    metric: '$30K / Month',
+    title: 'Revenue Growth & Portfolio Scale',
+    desc: 'Independently managed ad campaigns generating $30K in a single month while overseeing 20+ active campaigns over 6 months with consistent revenue.',
+    badges: ['20+ Campaigns', '6-Month Streak', 'Profitable ROAS'],
+  },
+  cards: [
+    {
+      tag: 'Project 01',
+      iconType: 'users',
+      title: 'Publisher Onboarding & Partnerships',
+      desc: 'Successfully onboarded multiple publishers, ensured smooth integration, and maintained long-term profitable partnerships.',
+      bg: 'bg-[#E0CEFF]',
+      panelBg: 'bg-[#CBB2FF]/45 text-[#4C1D95]',
+      tagColor: 'text-[#4C1D95] bg-white/80',
+    },
+    {
+      tag: 'Project 02',
+      iconType: 'target',
+      title: 'Demand-Side Platform (DSP) Campaigns',
+      desc: 'Set up and managed campaigns on DSP platforms, selected placements, optimized performance, and customized setups per client needs.',
+      bg: 'bg-[#FFEAD2]',
+      panelBg: 'bg-[#FAD1A5]/45 text-[#9A3412]',
+      tagColor: 'text-[#9A3412] bg-white/80',
+    },
+    {
+      tag: 'Project 03',
+      iconType: 'link',
+      title: 'Advertiser & Publisher Coordination',
+      desc: 'Acted as the bridge between advertisers and publishers, ensuring smooth campaign execution and meeting client objectives.',
+      bg: 'bg-[#C5F8E2]',
+      panelBg: 'bg-[#94E8C4]/45 text-[#14532D]',
+      tagColor: 'text-[#14532D] bg-white/80',
+    },
+    {
+      tag: 'Project 04',
+      iconType: 'shield',
+      title: 'Campaign Research & Quality Assurance',
+      desc: 'Conducted in-depth market research and implemented QA measures to maximize campaign effectiveness and maintain compliance.',
+      bg: 'bg-[#DFF1FF]',
+      panelBg: 'bg-[#B3DCFF]/45 text-[#1E3A8A]',
+      tagColor: 'text-[#1E3A8A] bg-white/80',
+    },
+    {
+      tag: 'Project 05',
+      iconType: 'trend',
+      title: 'Revenue Growth Management',
+      desc: 'Directed performance campaigns that achieved $30K revenue in a single month through sharp optimization and media buying.',
+      bg: 'bg-[#FFE0EA]',
+      panelBg: 'bg-[#FBBCD1]/45 text-[#831843]',
+      tagColor: 'text-[#831843] bg-white/80',
+    },
+    {
+      tag: 'Project 06',
+      iconType: 'layers',
+      title: 'Campaign Portfolio Oversight',
+      desc: 'Oversaw 20+ advertising campaigns over a 6-month period, consistently maintaining stable and sustainable revenue streams.',
+      bg: 'bg-[#FFEAD2]',
+      panelBg: 'bg-[#FAD1A5]/45 text-[#9A3412]',
+      tagColor: 'text-[#9A3412] bg-white/80',
+    },
+    {
+      tag: 'Top Brands',
+      iconType: 'sparkles',
+      title: 'Consumer & Fintech Leaders',
+      desc: 'Delivered mobile UA, CPI & CPS performance growth across high-scale consumer and fintech apps.',
+      brands: ['Swiggy', 'Meesho', 'Angel One', 'Moneyview'],
+      bg: 'bg-[#E0CEFF]',
+      panelBg: 'bg-[#CBB2FF]/45 text-[#4C1D95]',
+      tagColor: 'text-[#4C1D95] bg-white/80',
+    },
+    {
+      tag: 'App Partners',
+      iconType: 'phone',
+      title: 'High-Growth App Campaigns',
+      desc: 'Executed attribution, tracking & partner scaling across entertainment and fintech verticals.',
+      brands: ['Story TV', 'Z Bullet', 'Lendingplate'],
+      bg: 'bg-[#C5F8E2]',
+      panelBg: 'bg-[#94E8C4]/45 text-[#14532D]',
+      tagColor: 'text-[#14532D] bg-white/80',
+    },
+  ],
+  tools: ['Trackier', 'AppsFlyer', 'Branch', 'Appsamurai', 'Propeller', 'MS Excel', 'ChatGPT'],
+  expertise: [
+    'CPI & CPS Campaign Management',
+    'SSP & DSP Platforms',
+    'Publisher Relationship Management',
+    'Campaign Analysis & Optimization',
+    'Team Management & Training',
+    'Quick Learner',
+  ],
+};
+
 export const performanceContent = {
   title: { en: 'Performance', hi: 'प्रदर्शन' },
   intro: {
@@ -122,18 +218,17 @@ export const performanceContent = {
     hi: 'वे आँकड़े जिन पर मैं हर महीने रिपोर्ट देता हूँ।',
   },
   metrics: [
-    { value: '8+', label: { en: 'Years in digital marketing', hi: 'डिजिटल मार्केटिंग में वर्ष' } },
+    { value: '3+', label: { en: 'Years in digital marketing', hi: 'डिजिटल मार्केटिंग में वर्ष' } },
     { value: '120+', label: { en: 'Campaigns delivered', hi: 'पूरे किए गए कैंपेन' } },
     { value: '4.2x', label: { en: 'Average return on ad spend', hi: 'विज्ञापन खर्च पर औसत रिटर्न' } },
     { value: '60%', label: { en: 'Lower cost per lead', hi: 'प्रति लीड लागत में कमी' } },
   ],
   growth: {
     title: {
-      en: 'Qualified leads per year (index, 2022 = 100)',
-      hi: 'प्रति वर्ष योग्य लीड्स (इंडेक्स, 2022 = 100)',
+      en: 'Qualified leads per year (index, 2023 = 100)',
+      hi: 'प्रति वर्ष योग्य लीड्स (इंडेक्स, 2023 = 100)',
     },
     rows: [
-      { year: '2022', value: 100 },
       { year: '2023', value: 150 },
       { year: '2024', value: 210 },
       { year: '2025', value: 290 },

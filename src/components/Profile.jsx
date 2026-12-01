@@ -1,24 +1,12 @@
 'use client';
 
-import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { profileContent, performanceContent } from '@/constants/content';
+import CampaignInquiryForm from './CampaignInquiryForm';
 
 export default function Profile() {
   const { about, skills } = profileContent;
   const { metrics } = performanceContent;
-
-  const [name, setName] = useState('');
-  const [contact, setContact] = useState('');
-  const [message, setMessage] = useState('');
-  const [submitted, setSubmitted] = useState(false);
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (name && contact) {
-      setSubmitted(true);
-    }
-  };
 
   return (
     <section
@@ -108,92 +96,8 @@ export default function Profile() {
             </div>
           </div>
 
-          {/* Right Column: Clean White Inquiry Card */}
-          <motion.div
-            initial={{ opacity: 0, y: 28 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.85, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-            className="bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-8 shadow-[0_20px_50px_-15px_rgba(15,23,42,0.08)]"
-          >
-            <h3 className="text-xl sm:text-2xl font-bold font-display text-[#0b1324] mb-2">
-              Let&apos;s discuss your campaign.
-            </h3>
-            <p className="text-xs sm:text-sm text-slate-500 leading-relaxed mb-6">
-              Share your business or app growth goal and I&apos;ll get back to you with a roadmap.
-            </p>
-
-            {submitted ? (
-              <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-6 text-center space-y-2">
-                <p className="text-sm font-semibold text-emerald-900">Message Received</p>
-                <p className="text-xs text-emerald-700">
-                  Thank you, {name}. I&apos;ll reach out shortly.
-                </p>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSubmitted(false);
-                    setName('');
-                    setContact('');
-                    setMessage('');
-                  }}
-                  className="mt-3 text-xs text-emerald-700 hover:text-emerald-900 underline"
-                >
-                  Send another message
-                </button>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <div>
-                  <label className="block text-xs font-semibold text-slate-600 mb-1.5">
-                    Your Name
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    placeholder="Full name"
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-[#0b1324] placeholder:text-slate-400 focus:outline-none focus:border-blue-500 transition-colors"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold text-slate-600 mb-1.5">
-                    Email or WhatsApp Number
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={contact}
-                    onChange={(e) => setContact(e.target.value)}
-                    placeholder="email@company.com or phone"
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-[#0b1324] placeholder:text-slate-400 focus:outline-none focus:border-blue-500 transition-colors"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold text-slate-600 mb-1.5">
-                    Project or Business Goal
-                  </label>
-                  <textarea
-                    rows={3}
-                    value={message}
-                    onChange={(e) => setMessage(e.target.value)}
-                    placeholder="Briefly tell me what you are looking to achieve..."
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-sm text-[#0b1324] placeholder:text-slate-400 focus:outline-none focus:border-blue-500 transition-colors resize-none"
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  className="w-full bg-[#0b1324] hover:bg-[#ff4d15] text-white font-semibold py-3 px-5 rounded-xl text-xs uppercase tracking-wider transition-colors shadow-sm"
-                >
-                  Send Inquiry
-                </button>
-              </form>
-            )}
-          </motion.div>
+          {/* Right Column: Flat Background-Matched Campaign Inquiry Form */}
+          <CampaignInquiryForm />
         </div>
       </div>
     </section>
